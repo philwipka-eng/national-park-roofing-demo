@@ -542,3 +542,15 @@ body.lb-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .lb-stage img,.lb-item{transition:none}
 }
+
+/* rating-only Google reviews */
+.star-empty{color:#d6d1c6}
+.ratings-heading{margin:24px 0 12px;font-weight:700;color:var(--ink);font-size:1.02rem;letter-spacing:.01em}
+.ratings-grid{display:grid;gap:12px;grid-template-columns:1fr}
+.rating-card{padding:14px 16px;gap:6px}
+.rating-card .review-avatar{width:36px;height:36px;font-size:.95rem}
+.rating-row{display:flex;align-items:center;gap:10px}
+.rating-score{font-weight:700;color:var(--ink);font-size:.92rem}
+.rating-only-note{margin:0;color:var(--muted);font-size:.84rem}
+.rating-only-note span{color:var(--green-700);font-weight:700}
+@media (min-width:640px){ .ratings-grid{grid-template-columns:repeat(3,1fr)} }
