@@ -79,15 +79,15 @@
     var STAGES = [
       {
         num: "01",
-        pill: "Stage 1 of 5 · Walkthrough",
-        title: "Damaged Roof & Local Walkthrough",
-        desc: "We start on the ground and on your roof — checking aged or storm-damaged shingles, soft flashing, and sagging gutters."
+        pill: "Stage 1 of 5 · Aerial Scan",
+        title: "Aerial Scan of Roof & Gutters",
+        desc: "We start by scanning your roof from the air to spot potential hail, wind, or gutter damage — before anyone climbs up unnecessarily."
       },
       {
         num: "02",
-        pill: "Stage 2 of 5 · Aerial Scan",
-        title: "Drone Roof Scan & Photo Report",
-        desc: "Aerial imagery pinpoints bruised hail hits, lifted wind tabs, and compromised seams so nothing gets missed on your claim."
+        pill: "Stage 2 of 5 · Close-Up Check",
+        title: "Close-Up Check & Honest Plan",
+        desc: "Once damage is spotted, a local pro inspects it closely and walks you through a clear plan — plus documentation if insurance is involved."
       },
       {
         num: "03",
@@ -115,6 +115,7 @@
       sunGroup: $("sun-group"),
       cloudsStorm: $("clouds-storm"),
       estimator: $("estimator-group"),
+      ladder: $("ladder-group"),
       drips: $("gutter-drips"),
       oldGutter: $("old-gutter-group"),
       oldRows: Array.prototype.slice.call(svg.querySelectorAll(".old-row")),
@@ -167,44 +168,49 @@
       if (els.pinesLeft) els.pinesLeft.setAttribute("transform", "translate(" + (-drift * 0.5).toFixed(1) + ", 0)");
       if (els.pinesRight) els.pinesRight.setAttribute("transform", "translate(" + (drift * 0.5).toFixed(1) + ", 0)");
 
-      // Estimator stands in Stages 1 & 2, steps aside cleanly at Stage 3
-      if (els.estimator) {
-        var estOut = easeInOut(seg(p, 0.38, 0.48));
-        els.estimator.style.opacity = (1 - estOut).toFixed(3);
-        els.estimator.setAttribute("transform", "translate(" + (-estOut * 28).toFixed(1) + ", 0)");
-      }
-
-      // Gutter rain drips visible during Stage 1 only
-      if (els.drips) {
-        els.drips.style.opacity = (1 - seg(p, 0.19, 0.28)).toFixed(3);
-      }
-
-      // Stage 2: Drone launches, sweeps across roofline, tags damage, exits gracefully
+      // Stage 1: Drone scans from the air FIRST (visible immediately on entry at p=0)
       if (els.droneGroup) {
-        var dIn = easeOut(seg(p, 0.18, 0.23));
-        var dSweep = easeInOut(seg(p, 0.21, 0.38));
-        var dOut = easeInOut(seg(p, 0.38, 0.44));
-        var dOpacity = dIn * (1 - dOut);
-        var dx = 180 + dSweep * 620 + dOut * 160;
-        var dy = (1 - dIn) * 140 + (78 + Math.sin(dSweep * Math.PI) * -14) - dOut * 90;
+        var dSweep = easeInOut(seg(p, 0.00, 0.19));
+        var dOut = easeInOut(seg(p, 0.19, 0.25));
+        var dOpacity = 1 - dOut;
+        var dx = 250 + dSweep * 540 + dOut * 160;
+        var dy = (78 + Math.sin(dSweep * Math.PI) * -14) - dOut * 84;
         els.droneGroup.style.opacity = dOpacity.toFixed(3);
         els.droneGroup.setAttribute("transform", "translate(" + dx.toFixed(1) + ", " + dy.toFixed(1) + ")");
 
         if (els.scanBeam) {
-          var beamOp = dIn * (1 - seg(p, 0.37, 0.42)) * 0.85;
+          var beamOp = (1 - seg(p, 0.18, 0.23)) * 0.85;
           els.scanBeam.style.opacity = beamOp.toFixed(3);
         }
       }
 
-      // Damage target rings light up as drone sweeps across them, fade when tear-off starts
-      var dmgPositions = [0.22, 0.245, 0.275, 0.30, 0.33, 0.355];
-      var dmgFadeOut = seg(p, 0.39, 0.46);
+      // Stage 2: Once damage is spotted, local pro + ladder arrive for a close-up check
+      var estIn = easeOut(seg(p, 0.19, 0.25));
+      var estOut = easeInOut(seg(p, 0.38, 0.46));
+      var estOp = estIn * (1 - estOut);
+      if (els.estimator) {
+        els.estimator.style.opacity = estOp.toFixed(3);
+        els.estimator.setAttribute("transform", "translate(" + ((1 - estIn) * -24 - estOut * 24).toFixed(1) + ", 0)");
+      }
+      if (els.ladder) {
+        els.ladder.style.opacity = estOp.toFixed(3);
+        els.ladder.setAttribute("transform", "translate(" + ((1 - estIn) * -14 - estOut * 14).toFixed(1) + ", 0)");
+      }
+
+      // Gutter rain drips visible during Stages 1-2 while old gutter is on
+      if (els.drips) {
+        els.drips.style.opacity = (1 - seg(p, 0.36, 0.44)).toFixed(3);
+      }
+
+      // Damage target rings light up as drone scans across Stage 1, stay visible for Stage 2 close-up check, fade at tear-off
+      var dmgPositions = [0.02, 0.05, 0.08, 0.11, 0.14, 0.165];
+      var dmgFadeOut = seg(p, 0.38, 0.45);
       els.damageTags.forEach(function (tag, i) {
-        var appear = easeOut(seg(p, dmgPositions[i] - 0.02, dmgPositions[i] + 0.02));
+        var appear = i === 0 ? 1 : easeOut(seg(p, dmgPositions[i] - 0.025, dmgPositions[i] + 0.02));
         tag.style.opacity = (appear * (1 - dmgFadeOut)).toFixed(3);
       });
       if (els.damageLabels) {
-        var lblOp = easeOut(seg(p, 0.25, 0.30)) * (1 - seg(p, 0.38, 0.44));
+        var lblOp = easeOut(seg(p, 0.12, 0.19)) * (1 - seg(p, 0.38, 0.44));
         els.damageLabels.style.opacity = lblOp.toFixed(3);
       }
 
@@ -318,7 +324,7 @@
       }
     }
 
-    var stageTargets = [0.08, 0.30, 0.50, 0.74, 0.95];
+    var stageTargets = [0.10, 0.30, 0.50, 0.75, 0.95];
 
     if (prefersReduced) {
       // Static interactive stage switcher

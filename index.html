@@ -170,8 +170,8 @@
               <h2 id="rj-title">From storm damage to a new roof &amp; gutters</h2>
             </div>
             <div class="rj-steps-nav" role="group" aria-label="Build stages">
-              <button type="button" class="rj-step-btn active" data-stage="0" aria-pressed="true"><span class="sn">1</span><span class="lbl">Inspect</span></button>
-              <button type="button" class="rj-step-btn" data-stage="1" aria-pressed="false"><span class="sn">2</span><span class="lbl">Scan</span></button>
+              <button type="button" class="rj-step-btn active" data-stage="0" aria-pressed="true"><span class="sn">1</span><span class="lbl">Scan</span></button>
+              <button type="button" class="rj-step-btn" data-stage="1" aria-pressed="false"><span class="sn">2</span><span class="lbl">Inspect</span></button>
               <button type="button" class="rj-step-btn" data-stage="2" aria-pressed="false"><span class="sn">3</span><span class="lbl">Tear-Off</span></button>
               <button type="button" class="rj-step-btn" data-stage="3" aria-pressed="false"><span class="sn">4</span><span class="lbl">Rebuild</span></button>
               <button type="button" class="rj-step-btn" data-stage="4" aria-pressed="false"><span class="sn">5</span><span class="lbl">Finish</span></button>
@@ -180,7 +180,7 @@
 
           <div class="rj-stage-card">
             <div class="rj-svg-wrap">
-              <svg id="roof-svg" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interactive five-stage roofing and seamless gutter replacement illustration from damaged roof through aerial inspection, tear-off, new underlayment and shingles, and finished storm-ready home">
+              <svg id="roof-svg" viewBox="0 0 1100 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Interactive five-stage roofing and seamless gutter replacement illustration: aerial scan of storm damage first, close-up inspection once damage is spotted, tear-off to bare decking, new underlayment, shingles and seamless gutters, and finished storm-ready home">
                 <defs>
                   <!-- Overcast Storm Sky -->
                   <linearGradient id="skyStormGrad" x1="0" y1="0" x2="0" y2="1">
@@ -506,8 +506,21 @@
                   <path d="M867,424 L877,424 L888,435 L867,435 Z" fill="#EAE4D9" stroke="#CCC5B8" stroke-width="0.8"/>
                 </g>
 
-                <!-- 5. LOCAL ESTIMATOR / SALESMAN FIGURE (Stages 1-2) -->
-                <g id="estimator-group">
+                <!-- 5. LOCAL PRO + LADDER FOR CLOSE-UP CHECK (Stage 2 only, after damage is spotted) -->
+                <g id="ladder-group" style="opacity:0">
+                  <!-- aluminum extension ladder leaning cleanly against left eave -->
+                  <line x1="204" y1="444" x2="238" y2="278" stroke="#D7D9D6" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="226" y1="444" x2="258" y2="278" stroke="#D7D9D6" stroke-width="5" stroke-linecap="round"/>
+                  <line x1="204" y1="444" x2="238" y2="278" stroke="#7A8580" stroke-width="1" stroke-linecap="round"/>
+                  <line x1="226" y1="444" x2="258" y2="278" stroke="#7A8580" stroke-width="1" stroke-linecap="round"/>
+                  <line x1="209" y1="422" x2="231" y2="422" stroke="#C5C9C4" stroke-width="3"/>
+                  <line x1="214" y1="398" x2="236" y2="398" stroke="#C5C9C4" stroke-width="3"/>
+                  <line x1="219" y1="374" x2="241" y2="374" stroke="#C5C9C4" stroke-width="3"/>
+                  <line x1="224" y1="350" x2="246" y2="350" stroke="#C5C9C4" stroke-width="3"/>
+                  <line x1="229" y1="326" x2="250" y2="326" stroke="#C5C9C4" stroke-width="3"/>
+                  <line x1="234" y1="302" x2="254" y2="302" stroke="#C5C9C4" stroke-width="3"/>
+                </g>
+                <g id="estimator-group" style="opacity:0">
                   <!-- shadow -->
                   <ellipse cx="148" cy="444" rx="22" ry="6" fill="#182C1E" opacity="0.45"/>
                   <!-- legs / khakis -->
@@ -533,7 +546,7 @@
                   <!-- subtle walkthrough pill beside estimator -->
                   <g transform="translate(88, 304)">
                     <rect x="0" y="0" width="104" height="24" rx="12" fill="rgba(5,51,33,0.88)" stroke="#E8A317" stroke-width="1"/>
-                    <text x="52" y="16" text-anchor="middle" fill="#FBFAF7" font-family="Inter, sans-serif" font-size="11" font-weight="600">Local Estimator</text>
+                    <text x="52" y="16" text-anchor="middle" fill="#FBFAF7" font-family="Inter, sans-serif" font-size="11" font-weight="600">Close-Up Check</text>
                   </g>
                 </g>
 
@@ -584,7 +597,7 @@
                   </g>
                 </g>
 
-                <!-- 7. QUADCOPTER DRONE + SCANNING CONE (Stage 2) -->
+                <!-- 7. QUADCOPTER DRONE + SCANNING CONE (Stage 1) -->
                 <g id="drone-group" style="opacity:0">
                   <!-- scanning light cone -->
                   <polygon id="scan-beam" points="-10,16 10,16 118,195 -118,195" fill="url(#scanGrad)"/>
@@ -620,7 +633,7 @@
 
               <div class="rj-stage-pill" aria-live="polite">
                 <span class="rj-stage-dot" aria-hidden="true"></span>
-                <span id="rj-stage-pill-text">Stage 1 of 5 · Walkthrough</span>
+                <span id="rj-stage-pill-text">Stage 1 of 5 · Aerial Scan</span>
               </div>
               <div class="rj-scroll-cue" id="rj-scroll-cue" aria-hidden="true">
                 Scroll to build
@@ -637,8 +650,8 @@
             <div class="rj-caption">
               <span class="rj-cap-num" id="rj-cap-num">01</span>
               <div class="rj-cap-text">
-                <h3 id="rj-cap-title">Damaged Roof &amp; Local Walkthrough</h3>
-                <p id="rj-cap-desc">We start on the ground and on your roof — checking aged or storm-damaged shingles, soft flashing, and sagging gutters.</p>
+                <h3 id="rj-cap-title">Aerial Scan of Roof &amp; Gutters</h3>
+                <p id="rj-cap-desc">We start by scanning your roof from the air to spot potential hail, wind, or gutter damage — before anyone climbs up unnecessarily.</p>
               </div>
             </div>
             <div class="rj-cta-box">
@@ -962,7 +975,7 @@
         <p class="section-lead">Hail, wind and ice storms can damage a roof without obvious signs from the ground. We inspect, document what we find, and work in conjunction with your insurance company so you know where you stand at each step.</p>
       </div>
       <ol class="claim-steps">
-        <li class="claim-step reveal"><span class="claim-n" aria-hidden="true">1</span><h3>Free Storm &amp; Hail Inspection</h3><p>We inspect your roof and gutters for storm damage and document what we find clearly with photos.</p></li>
+        <li class="claim-step reveal"><span class="claim-n" aria-hidden="true">1</span><h3>Free Storm &amp; Hail Inspection</h3><p>We scan your roof from the air first to spot potential damage, then take a closer look at any problem areas and document what we find with photos.</p></li>
         <li class="claim-step reveal reveal-d1"><span class="claim-n" aria-hidden="true">2</span><h3>Review &amp; Claim Guidance</h3><p>We walk you through what was found, so you know whether filing a claim makes sense before you call your insurance carrier.</p></li>
         <li class="claim-step reveal reveal-d2"><span class="claim-n" aria-hidden="true">3</span><h3>Working Directly With Your Insurer</h3><p>We coordinate with your insurance company and the adjuster so the scope and details of the damage aren't missed.</p></li>
         <li class="claim-step reveal reveal-d3"><span class="claim-n" aria-hidden="true">4</span><h3>Quality Repair or Replacement</h3><p>Once the work is approved, we complete the repair or replacement cleanly and promptly so your home is protected.</p></li>
@@ -1162,7 +1175,7 @@
       <div class="patch-grid">
         <article class="patch-item patch-new"><span class="pn">NEW · 12</span><h3>Unified Brand Kit &amp; typography</h3><p>Switched to <strong>Manrope</strong> (700/800) headlines + <strong>Inter</strong> body with the logo's Pine <code>#084D2E</code>, Deep Pine <code>#053321</code>, Warm Stone <code>#F4EFE6</code>, and restrained Copper/Gold CTA accents — ready to carry into Google Business Profile and both print pamphlets.</p></article>
         <article class="patch-item patch-new"><span class="pn">NEW · 13</span><h3>Photo-led hero (zero jobsite clutter)</h3><p>Replaced the heavy green wash and dumpster jobsite frame with a finished National Park Roofing lakefront home photo behind a directional pine scrim, staggered headline reveal, subtle parallax, and floating 4.5-star proof card.</p></article>
-        <article class="patch-item patch-new"><span class="pn">NEW · 14</span><h3>5-stage Scroll-to-Build Roof &amp; Gutters</h3><p>Lusion-inspired pinned scroll centerpiece: damaged roof + local estimator walkthrough → drone aerial scan with hail/wind target rings → clean tear-off to bare wood decking → synthetic underlayment, row-by-row architectural shingles, flashing, ridge cap &amp; seamless gutters → storm-ready finish. Lightweight layered SVG with reduced-motion fallback.</p></article>
+        <article class="patch-item patch-new"><span class="pn">NEW · 14</span><h3>5-stage Scroll-to-Build Roof &amp; Gutters</h3><p>Lusion-inspired pinned scroll centerpiece: aerial scan of storm-damaged roof &amp; gutters → close-up check once damage is spotted → clean tear-off to bare wood decking → synthetic underlayment, row-by-row architectural shingles, flashing, ridge cap &amp; seamless gutters → storm-ready finish. Lightweight layered SVG with reduced-motion fallback.</p></article>
         <article class="patch-item patch-new"><span class="pn">NEW · 15</span><h3>Upgraded icons, gallery &amp; video play button</h3><p>Replaced plain text glyphs (★ ◆ ✓) with crisp stroke line icons, curated 6 distinct 4:3 framed photos (finished homes first), added a branded play button overlay on the roof walkthrough video, and polished the featured review card.</p></article>
         <article class="patch-item"><span class="pn">01</span><h3>Working estimate form</h3><p>Replaces the broken Jotform link on the current site. Checks entries cleanly and shows a confirmation summary (ready to wire to email/SMS alerts at launch).</p></article>
         <article class="patch-item"><span class="pn">02</span><h3>Mobile tap-to-call bar</h3><p>One-tap calling from header, hero, contact section, footer, and a sticky bottom bar on mobile phones.</p></article>
